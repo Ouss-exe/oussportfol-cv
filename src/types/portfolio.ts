@@ -144,7 +144,11 @@ export interface FutureConcept {
   summary: string;
   capabilities: string[];
   disclaimer: string;
+  prototypeRepoUrl?: string;
+  prototypeRepoLabel?: string;
 }
+
+export type ConceptProject = FutureConcept;
 
 export interface PortfolioProjects {
   flagship: FlagshipProject;

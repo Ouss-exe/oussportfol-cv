@@ -350,34 +350,64 @@ export function ProjectsSection({
               <span>{String(futureConcepts.length).padStart(2, '0')}</span>
             </div>
 
-            {futureConcepts.map((concept) => (
-              <article key={concept.id} className="ed-concept-card">
-                <div className="ed-card-head">
-                  <div className="ed-card-meta-row">
-                    <span className="ed-pill ed-pill-orange">
-                      <span className="ed-dot" aria-hidden="true" />
-                      <span>CONCEPT · NOT YET IMPLEMENTED</span>
-                    </span>
+            {futureConcepts.map((concept) => {
+              const prototypeUrl = concept.prototypeRepoUrl;
+              const prototypeLabel =
+                concept.prototypeRepoLabel ??
+                (prototypeUrl
+                  ? prototypeUrl
+                      .replace(/^https?:\/\/(www\.)?/, '')
+                      .replace(/\/$/, '')
+                  : null);
+              return (
+                <article key={concept.id} className="ed-concept-card">
+                  <div className="ed-card-head">
+                    <div className="ed-card-meta-row">
+                      <span className="ed-pill ed-pill-orange">
+                        <span className="ed-dot" aria-hidden="true" />
+                        <span>CONCEPT · NOT YET IMPLEMENTED</span>
+                      </span>
+                      {prototypeUrl && (
+                        <span className="ed-pill ed-pill-blue">
+                          2D SIM PROTOTYPE
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="ed-card-title">{concept.name}</h3>
+                    <p className="ed-card-summary">{concept.summary}</p>
+                    <ul
+                      className="ed-chip-list"
+                      aria-label="Planned conceptual capabilities"
+                    >
+                      {concept.capabilities.map((cap) => (
+                        <li key={cap} className="ed-chip">
+                          {cap}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="ed-card-title">{concept.name}</h3>
-                  <p className="ed-card-summary">{concept.summary}</p>
-                  <ul
-                    className="ed-chip-list"
-                    aria-label="Planned conceptual capabilities"
-                  >
-                    {concept.capabilities.map((cap) => (
-                      <li key={cap} className="ed-chip">
-                        {cap}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
-                <div className="ed-concept-disclaimer" role="note">
-                  {concept.disclaimer}
-                </div>
-              </article>
-            ))}
+                  <div className="ed-concept-footer">
+                    <div className="ed-concept-disclaimer" role="note">
+                      {concept.disclaimer}
+                    </div>
+                    {prototypeUrl && prototypeLabel && (
+                      <div>
+                        <a
+                          href={prototypeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ed-btn ed-btn-secondary ed-btn-sm ed-concept-repo-btn"
+                        >
+                          <span>{prototypeLabel}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -383,6 +383,20 @@ export function RecruiterCVView({
                   <h3 className="cv-entry-title">{concept.name}</h3>
                   <span className="cv-tag cv-tag--muted">{concept.status}</span>
                 </div>
+                {concept.prototypeRepoUrl && (
+                  <span className="cv-entry-meta">
+                    <a
+                      href={concept.prototypeRepoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {formatDisplayUrl(
+                        concept.prototypeRepoUrl,
+                        concept.prototypeRepoLabel
+                      )}
+                    </a>
+                  </span>
+                )}
               </div>
               <p className="cv-paragraph">{concept.summary}</p>
               {concept.capabilities.length > 0 && (

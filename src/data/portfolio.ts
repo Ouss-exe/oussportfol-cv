@@ -452,7 +452,7 @@ export const portfolioData: PortfolioData = {
       {
         id: 'autonomous-drone-pilot',
         name: 'Autonomous Drone Pilot',
-        status: 'Future PFE Concept · Not Yet Implemented',
+        status: 'Future PFE Concept · 2D Sim Prototype on GitHub',
         summary:
           'Planned direction for a future final-year project (PFE) exploring how natural-language mission intent can be translated into safe, structured autonomous drone maneuvers.',
         capabilities: [
@@ -463,8 +463,10 @@ export const portfolioData: PortfolioData = {
           'Path Planning & Obstacle Avoidance',
           'Safety Constraints & Failsafes',
         ],
+        prototypeRepoUrl: 'https://github.com/Ouss-exe/autonomous-drone-sim',
+        prototypeRepoLabel: 'github.com/Ouss-exe/autonomous-drone-sim',
         disclaimer:
-          'Future concept only — not yet implemented, trained, or flight-tested. The interactive canvas in the overview is an educational browser geometry simulation inspired by this direction, not a real flight controller.',
+          'Future PFE concept — hardware flight control, MAVLink integration, and trained computer vision are not yet implemented. The linked repository (autonomous-drone-sim) and overview canvas are standalone 2D browser kinematics and deterministic intent-parser prototypes, not a real flight controller.',
       },
     ],
   },
