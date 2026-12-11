@@ -1,0 +1,6 @@
+# Security disclosure metadata for https://oussportfol.cv (RFC 9116)
+
+Contact: mailto:oussamabenallal33@gmail.com
+Expires: 2027-12-11T00:00:00.000Z
+Preferred-Languages: en, fr, ar
+Canonical: https://oussportfol.cv/.well-known/security.txt

@@ -1,0 +1,753 @@
+/* ==========================================================================
+   Recruiter / Clean CV Mode & ATS-Friendly Print Stylesheet
+   Scope: src/components/cv/RecruiterCVView.tsx
+   Uses shared design tokens from src/styles/tokens.css.
+   Zero animations on the CV sheet for instant readability & clean ATS print.
+   ========================================================================== */
+
+.cv-view {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-16);
+}
+
+/* --------------------------------------------------------------------------
+   Top Action Bar (hidden when printing via .no-print)
+   -------------------------------------------------------------------------- */
+
+.cv-action-bar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.cv-action-bar__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.cv-action-bar__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.cv-action-bar__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+  background-color: var(--accent-teal-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px var(--space-2);
+}
+
+.cv-action-bar__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.cv-action-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.cv-btn:hover {
+  text-decoration: none;
+}
+
+.cv-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.cv-btn--secondary {
+  background-color: var(--bg-surface-2);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.cv-btn--secondary:hover {
+  background-color: var(--bg-inset);
+  border-color: var(--text-secondary);
+}
+
+.cv-btn--primary {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  border-color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.cv-btn--primary:hover {
+  filter: brightness(0.92);
+}
+
+[data-theme="dark"] .cv-btn--primary {
+  color: var(--bg-inset);
+}
+
+[data-theme="dark"] .cv-btn--primary:hover {
+  filter: brightness(1.08);
+}
+
+.cv-action-bar__tip {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   ATS-Friendly CV Sheet (Screen Presentation — Light & Dark Theme)
+   -------------------------------------------------------------------------- */
+
+.cv-sheet {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: 44px 48px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.48;
+  animation: none;
+  transition: none;
+}
+
+.cv-sheet a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.cv-sheet a:hover {
+  color: var(--text-primary);
+}
+
+.cv-sheet a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 2px;
+}
+
+/* Header */
+.cv-header {
+  border-bottom: 1.5px solid var(--text-primary);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.cv-name {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.cv-subtitle {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.cv-contact-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cv-contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.cv-contact-item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.cv-contact-item + .cv-contact-item::before {
+  content: "\00B7";
+  margin: 0 8px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cv-contact-pending {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* Sections */
+.cv-section {
+  margin-bottom: 18px;
+}
+
+.cv-section--atomic {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+
+.cv-section-title {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.cv-paragraph {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.cv-paragraph + .cv-paragraph {
+  margin-top: 6px;
+}
+
+/* Entries (Education, Projects, Experience, Assessments) */
+.cv-entry {
+  margin-bottom: 12px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 3px;
+}
+
+.cv-entry-heading-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.cv-entry-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.cv-entry-org {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.cv-entry-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cv-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 1px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-2);
+  color: var(--text-secondary);
+}
+
+.cv-tag--muted {
+  border-style: dashed;
+  background-color: transparent;
+  color: var(--text-muted);
+}
+
+.cv-tag--verified {
+  border-color: var(--accent-teal);
+  background-color: var(--accent-teal-soft);
+  color: var(--accent-teal);
+}
+
+.cv-bullets {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+}
+
+.cv-bullets li {
+  margin-bottom: 3px;
+}
+
+.cv-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.cv-note {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.cv-degree-equivalency {
+  margin: 2px 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* Structured Key-Value Rows (Coursework, Technical Skills, Languages) */
+.cv-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+.cv-kv-list--compact {
+  margin-top: 0;
+  gap: 7px;
+}
+
+.cv-kv-row {
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr);
+  gap: 2px 14px;
+  align-items: baseline;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-kv-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cv-kv-label--exploring {
+  color: var(--text-secondary);
+}
+
+.cv-kv-sublabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.cv-kv-value {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.cv-skill-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cv-skill-item {
+  color: var(--text-secondary);
+}
+
+.cv-skill-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cv-inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--text-primary);
+}
+
+.cv-score-breakdown {
+  margin: 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+/* Responsive adjustments on screen */
+@media (max-width: 720px) {
+  .cv-view {
+    padding: var(--space-4) var(--space-3) var(--space-12);
+  }
+
+  .cv-action-bar {
+    padding: var(--space-4);
+  }
+
+  .cv-action-bar__controls {
+    width: 100%;
+  }
+
+  .cv-btn {
+    flex: 1 1 auto;
+  }
+
+  .cv-sheet {
+    padding: 26px 20px;
+    font-size: 14px;
+  }
+
+  .cv-entry-meta {
+    white-space: normal;
+  }
+
+  .cv-kv-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-btn {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   ATS-Friendly Print Stylesheet (A4 / Letter Crisp White Paper)
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 11.5mm 12.5mm;
+}
+
+@media print {
+  /* Force crisp pure-white paper regardless of active light/dark theme */
+  html,
+  body,
+  html[data-theme="dark"],
+  html[data-theme="light"],
+  #root {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    color-scheme: light !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide site chrome, action bar, and screen-only placeholders */
+  .site-navbar,
+  .site-footer,
+  .no-print,
+  .cv-action-bar,
+  .cv-contact-pending,
+  .skip-link,
+  .status-toast,
+  .shortcut-toast,
+  .shortcut-modal,
+  .shortcut-backdrop,
+  nav.site-nav,
+  header.site-header,
+  footer.site-footer {
+    display: none !important;
+  }
+
+  main,
+  .app-shell,
+  .app-main,
+  .cv-view {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .cv-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 9.6pt !important;
+    line-height: 1.34 !important;
+  }
+
+  .cv-sheet a {
+    color: #183a6e !important;
+    text-decoration: underline !important;
+    text-decoration-color: #93a7c4 !important;
+    text-underline-offset: 1.5pt !important;
+  }
+
+  .cv-header {
+    border-bottom: 1.25pt solid #183a6e !important;
+    padding-bottom: 6pt !important;
+    margin-bottom: 9pt !important;
+  }
+
+  .cv-name {
+    font-size: 18pt !important;
+    color: #111111 !important;
+    margin-bottom: 1.5pt !important;
+  }
+
+  .cv-subtitle {
+    font-size: 10pt !important;
+    color: #2c2c2c !important;
+    margin-bottom: 4pt !important;
+  }
+
+  .cv-contact-groups {
+    gap: 1.5pt !important;
+  }
+
+  .cv-contact-list {
+    font-size: 8.8pt !important;
+    color: #2c2c2c !important;
+  }
+
+  .cv-contact-item + .cv-contact-item::before {
+    color: #777777 !important;
+    margin: 0 5.5pt !important;
+  }
+
+  .cv-section {
+    margin-bottom: 9pt !important;
+  }
+
+  .cv-section--keep-together {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cv-section-title {
+    font-size: 8.8pt !important;
+    letter-spacing: 0.085em !important;
+    color: #183a6e !important;
+    border-bottom: 0.75pt solid #d4d4d4 !important;
+    padding-bottom: 2pt !important;
+    margin-bottom: 5pt !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .cv-entry {
+    margin-bottom: 6pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cv-entry-head {
+    gap: 2pt 10pt !important;
+    margin-bottom: 1.5pt !important;
+  }
+
+  .cv-entry-heading-group {
+    gap: 2pt 6pt !important;
+  }
+
+  .cv-entry-title {
+    font-size: 9.7pt !important;
+    color: #111111 !important;
+  }
+
+  .cv-entry-org,
+  .cv-paragraph,
+  .cv-bullets,
+  .cv-bullets li,
+  .cv-kv-value,
+  .cv-skill-item {
+    color: #1f1f1f !important;
+  }
+
+  .cv-paragraph + .cv-paragraph {
+    margin-top: 3pt !important;
+  }
+
+  .cv-skill-items {
+    gap: 1.2pt !important;
+  }
+
+  .cv-skill-name {
+    color: #111111 !important;
+  }
+
+  .cv-entry-meta,
+  .cv-note,
+  .cv-kv-sublabel,
+  .cv-degree-equivalency {
+    color: #4a4a4a !important;
+    font-size: 8.1pt !important;
+  }
+
+  .cv-degree-equivalency {
+    margin: 1pt 0 3.5pt !important;
+  }
+
+  .cv-note {
+    margin-top: 2pt !important;
+  }
+
+  .cv-tag {
+    background: transparent !important;
+    border: 0.6pt solid #d4d4d4 !important;
+    color: #333333 !important;
+    font-size: 7.5pt !important;
+    padding: 0.5pt 3.5pt !important;
+  }
+
+  .cv-tag--muted {
+    border-style: dashed !important;
+    border-color: #b8b8b8 !important;
+    color: #4a4a4a !important;
+  }
+
+  .cv-tag--verified {
+    border-color: #183a6e !important;
+    background: transparent !important;
+    color: #183a6e !important;
+  }
+
+  .cv-kv-list {
+    gap: 3pt !important;
+    margin-top: 3pt !important;
+  }
+
+  .cv-kv-list--compact {
+    margin-top: 0 !important;
+    gap: 3.5pt !important;
+  }
+
+  .cv-kv-row {
+    grid-template-columns: 36mm minmax(0, 1fr) !important;
+    gap: 1pt 3.5mm !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cv-kv-label,
+  .cv-kv-label--exploring,
+  .cv-inline-code,
+  .cv-score-breakdown {
+    color: #111111 !important;
+  }
+
+  .cv-kv-label {
+    font-size: 9pt !important;
+    line-height: 1.3 !important;
+  }
+
+  .cv-score-breakdown {
+    font-size: 8.4pt !important;
+    margin: 2pt 0 1.5pt !important;
+  }
+
+  .cv-bullets {
+    margin-top: 2pt !important;
+    padding-left: 13pt !important;
+  }
+
+  .cv-bullets li {
+    margin-bottom: 1.5pt !important;
+  }
+
+  .cv-paragraph,
+  .cv-bullets li,
+  .cv-note {
+    orphans: 3;
+    widows: 3;
+  }
+}
